@@ -14,6 +14,12 @@
   display: flex;
   flex-direction: column;
   padding: 26px 16px 18px;
+  overflow-y: auto;
+}
+
+.sidebar-close,
+.sidebar-backdrop {
+  display: none;
 }
 
 .brand {
@@ -577,7 +583,7 @@
 /* Resident landing page */
 
 .welcome-banner {
-  height: 215px;
+  min-height: 215px;
   background: #e8f3eb;
   border-radius: 14px;
   overflow: hidden;
@@ -585,6 +591,11 @@
   padding: 26px 30px;
   margin-bottom: 17px;
   display: flex;
+}
+
+.welcome-banner > div:first-child {
+  position: relative;
+  z-index: 1;
 }
 
 .banner-tag {
@@ -1256,6 +1267,25 @@
     transform: translateX(0);
   }
 
+  .sidebar-close {
+    display: grid;
+    position: absolute;
+    top: 18px;
+    right: 14px;
+    z-index: 2;
+  }
+
+  .sidebar-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 37, 29, 0.45);
+    z-index: 15;
+  }
+
+  .sidebar-backdrop.open {
+    display: block;
+  }
+
   .main-area {
     margin-left: 0;
   }
@@ -1319,7 +1349,8 @@
 
   .welcome-banner {
     padding: 22px;
-    height: 220px;
+    min-height: 220px;
+    height: auto;
   }
 
   .banner-art {

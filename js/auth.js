@@ -84,17 +84,75 @@
     if (breadcrumbField) { breadcrumbField.textContent = app.ROLE_LABELS[role]; }
 
     bindNavigation(document);
-
-    const menuToggle = document.getElementById("menu-toggle");
-    if (menuToggle) {
-      menuToggle.addEventListener("click", function () {
-        document.getElementById("sidebar").classList.toggle("open");
-      });
-    }
+    bindMobileSidebar();
 
     document.getElementById("logout").addEventListener("click", signOut);
     document.getElementById("logout-top").addEventListener("click", signOut);
     document.getElementById("reset-demo").addEventListener("click", resetDemo);
+  }
+
+  function setSidebarOpen(isOpen) {
+    const sidebar = document.getElementById("sidebar");
+    const backdrop = document.getElementById("sidebar-backdrop");
+    const menuToggle = document.getElementById("menu-toggle");
+
+    if (sidebar) {
+      sidebar.classList.toggle("open", isOpen);
+    }
+    if (backdrop) {
+      backdrop.classList.toggle("open", isOpen);
+    }
+    if (menuToggle) {
+      menuToggle.setAttribute("aria-expanded", String(Boolean(isOpen)));
+    }
+  }
+
+  function bindMobileSidebar() {
+    const sidebar = document.getElementById("sidebar");
+    const menuToggle = document.getElementById("menu-toggle");
+    if (!sidebar || !menuToggle) {
+      return;
+    }
+
+    let backdrop = document.getElementById("sidebar-backdrop");
+    if (!backdrop) {
+      backdrop = document.createElement("div");
+      backdrop.id = "sidebar-backdrop";
+      backdrop.className = "sidebar-backdrop";
+      sidebar.parentNode.insertBefore(backdrop, sidebar);
+    }
+
+    let closeButton = document.getElementById("sidebar-close");
+    if (!closeButton) {
+      closeButton = document.createElement("button");
+      closeButton.id = "sidebar-close";
+      closeButton.type = "button";
+      closeButton.className = "icon-button sidebar-close";
+      closeButton.setAttribute("aria-label", "Close menu");
+      closeButton.innerHTML = UI.icon("close");
+      sidebar.prepend(closeButton);
+    }
+
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.addEventListener("click", function () {
+      setSidebarOpen(!sidebar.classList.contains("open"));
+    });
+    closeButton.addEventListener("click", function () {
+      setSidebarOpen(false);
+    });
+    backdrop.addEventListener("click", function () {
+      setSidebarOpen(false);
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && sidebar.classList.contains("open")) {
+        setSidebarOpen(false);
+      }
+    });
+
+    window.addEventListener("hashchange", function () {
+      setSidebarOpen(false);
+    });
   }
 
   function bindNavigation(root) {
@@ -106,6 +164,7 @@
       element.addEventListener("click", function (event) {
         event.preventDefault();
         location.hash = "#/" + element.dataset.page;
+        setSidebarOpen(false);
       });
     });
   }
