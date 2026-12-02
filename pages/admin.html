@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#176b4a">
+  <meta name="description" content="GreenCycle administrator dashboard">
+  <title>GreenCycle | Administrator dashboard</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body data-app-page="dashboard">
+  <div id="toast-region" class="toast-region" aria-live="polite"></div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#/dashboard" data-page="dashboard">
+        <span class="brand-mark" data-icon="leaf"></span>
+        <span>Green<span>Cycle</span><small>WASTE MANAGEMENT</small></span>
+      </a>
+
+      <div class="workspace-label">ADMINISTRATOR WORKSPACE</div>
+
+      <nav class="side-nav">
+        <button class="nav-item" data-page="dashboard" data-icon="grid"><span>Overview</span></button>
+        <button class="nav-item" data-page="schedules" data-icon="calendar"><span>Schedules</span></button>
+        <button class="nav-item" data-page="zones" data-icon="map"><span>Collection zones</span></button>
+        <button class="nav-item" data-page="residents" data-icon="users"><span>Residents</span></button>
+        <button class="nav-item" data-page="staff" data-icon="truck"><span>Staff &amp; vehicles</span></button>
+        <button class="nav-item" data-page="users" data-icon="shield"><span>User accounts</span></button>
+        <button class="nav-item" data-page="requests" data-icon="clipboard"><span>Pickup requests</span></button>
+        <button class="nav-item" data-page="complaints" data-icon="clipboard"><span>Complaints</span></button>
+        <button class="nav-item" data-page="reports" data-icon="chart"><span>Reports &amp; analytics</span></button>
+        <button class="nav-item" data-page="announcements" data-icon="bell"><span>Announcements</span></button>
+        <button class="nav-item" data-page="notifications" data-icon="bell"><span>Notifications</span><i class="nav-dot"></i></button>
+        <button class="nav-item" data-page="settings" data-icon="settings"><span>Settings</span></button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="help-card">
+          <div class="help-icon" data-icon="leaf"></div>
+          <strong>Cleaner streets start here.</strong>
+          <p>Small actions make a healthier community.</p>
+        </div>
+        <button class="nav-item" id="reset-demo" data-icon="settings"><span>Reset demo data</span></button>
+        <button class="nav-item logout-item" id="logout" data-icon="logout"><span>Sign out</span></button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" id="menu-toggle" aria-label="Toggle menu" data-icon="menu"></button>
+        <div class="breadcrumb"><span id="breadcrumb-role">Administrator</span><span>/</span><strong>Dashboard</strong></div>
+        <div class="top-actions">
+          <button class="icon-button notification-button" data-page="notifications" aria-label="Notifications" data-icon="bell"></button>
+          <div class="user-chip">
+            <div class="avatar" id="user-initials"></div>
+            <div><strong id="user-name"></strong><small id="user-role">Administrator</small></div>
+          </div>
+          <button class="icon-button logout-top" id="logout-top" title="Sign out" aria-label="Sign out" data-icon="logout"></button>
+        </div>
+      </header>
+
+      <section class="page-content" id="page-content"></section>
+
+      <footer class="footer">
+        <span>© 2026 GreenCycle · Waste Collection Management</span>
+        <span>Administrator workspace · Frontend demonstration</span>
+      </footer>
+    </main>
+  </div>
+
+  <div id="modal-root"></div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>
